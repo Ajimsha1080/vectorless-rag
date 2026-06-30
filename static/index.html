@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vectorless RAG</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Production RAG Console</p>
+            <h1>Vectorless RAG</h1>
+          </div>
+          <div class="status-pill" id="status">Ready</div>
+        </header>
+
+        <section class="panel upload-panel">
+          <div>
+            <h2>Document</h2>
+            <p>Upload a PDF to PageIndex or paste an existing document ID.</p>
+          </div>
+          <form id="uploadForm" class="upload-form">
+            <label class="file-target">
+              <input id="pdfFile" type="file" accept="application/pdf" />
+              <span id="fileLabel">Choose PDF</span>
+            </label>
+            <button type="submit">Upload</button>
+          </form>
+          <label class="field">
+            <span>Document ID</span>
+            <input id="docId" type="text" placeholder="doc_xxxxx" autocomplete="off" />
+          </label>
+        </section>
+
+        <section class="qa-grid">
+          <form id="askForm" class="panel question-panel">
+            <label class="field">
+              <span>Question</span>
+              <textarea
+                id="query"
+                rows="7"
+                placeholder="Ask about syllabus, concepts, summaries, or page references..."
+              ></textarea>
+            </label>
+            <button type="submit" class="primary">Ask Document</button>
+          </form>
+
+          <section class="panel answer-panel">
+            <div class="panel-heading">
+              <h2>Answer</h2>
+              <button id="copyAnswer" type="button" class="secondary">Copy</button>
+            </div>
+            <div id="answer" class="answer empty">Your grounded answer will appear here.</div>
+          </section>
+        </section>
+      </section>
+
+      <aside class="inspector">
+        <section>
+          <h2>Retrieval</h2>
+          <div id="sections" class="section-list">
+            <p class="muted">Relevant sections will appear after a query.</p>
+          </div>
+        </section>
+        <section>
+          <h2>Reasoning</h2>
+          <p id="thinking" class="thinking muted">The LLM retrieval rationale will appear here.</p>
+        </section>
+      </aside>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
+

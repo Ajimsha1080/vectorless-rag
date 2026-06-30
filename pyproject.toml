@@ -1,0 +1,16 @@
+[project]
+name = "vectorless-rag"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi>=0.116.0",
+    "groq>=1.4.0",
+    "ipykernel>=7.3.0",
+    "openai>=2.43.0",
+    "pageindex>=0.2.8",
+    "python-dotenv>=1.2.2",
+    "python-multipart>=0.0.20",
+    "uvicorn[standard]>=0.35.0",
+]

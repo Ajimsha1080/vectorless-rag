@@ -1,0 +1,7 @@
+python-dotenv
+pageindex
+groq
+ipykernel
+fastapi
+uvicorn[standard]
+python-multipart
